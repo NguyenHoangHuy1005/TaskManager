@@ -19,8 +19,7 @@ cd TaskManager
 ```bash
 cd backend
 npm install
-copy .env.example .env
-npm run dev
+npm run start
 ```
 *(Backend sẽ báo thành công và chạy ở `http://localhost:5000`)*
 
