@@ -1,6 +1,6 @@
 # Task Manager
 
-Dự án Ứng dụng Quản lý Công việc hỗ trợ xem lịch (Ngày, Tuần, Tháng, Năm), tạo task ở mọi mốc thời gian, và quản lý task lặp lại.
+Dự án Ứng dụng Quản lý Công việc hỗ trợ quản lý công việc.
 
 ## 🛠 Yêu cầu hệ thống
 - **Node.js** (v18+)
