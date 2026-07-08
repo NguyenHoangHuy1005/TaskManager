@@ -7,6 +7,7 @@ import AddTodoModal from '../components/AddTodoModal';
 import EditTodoModal from '../components/EditTodoModal';
 import DeleteConfirmDialog from '../components/DeleteConfirmDialog';
 import RecurrencePromptDialog from '../components/RecurrencePromptDialog';
+import TaskListSidebar from '../components/calendar/TaskListSidebar';
 import type { RecurrenceMode } from '../components/RecurrencePromptDialog';
 import { CalendarProvider, useCalendar } from '../components/calendar/CalendarContext';
 import CalendarToolbar from '../components/calendar/CalendarToolbar';
@@ -184,32 +185,44 @@ function CalendarContent() {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col gap-4">
-      <CalendarToolbar
-        onAddTodo={() => { setSelectedDate(null); setIsAddOpen(true); }}
-        searchValue={filters.search}
-        onSearchChange={setSearch}
-        filterStatus={filters.status}
-        onFilterStatusChange={setStatus}
-        counts={summary}
-      />
+    <div className="flex flex-1 gap-6 h-[calc(100vh-100px)] min-h-0">
+      {/* ── Main Calendar Area ── */}
+      <div className="flex flex-col flex-1 gap-4 min-w-0">
+        <CalendarToolbar
+          onAddTodo={() => { setSelectedDate(null); setIsAddOpen(true); }}
+          searchValue={filters.search}
+          onSearchChange={setSearch}
+          filterStatus={filters.status}
+          onFilterStatusChange={setStatus}
+          counts={summary}
+        />
 
-      <div className="relative flex-1 overflow-hidden flex flex-col min-h-0 bg-[var(--bg-card)] rounded-lg border border-[var(--border)] shadow-sm">
-        {isLoading && todos.length === 0 ? (
-          <div className="py-20 flex justify-center">
-            <LoadingSpinner size="lg" text="Loading calendar..." />
-          </div>
-        ) : todos.length === 0 && hasFilters ? (
-          <EmptyState hasFilters={true} onClearFilters={() => { setSearch(''); setStatus('all'); }} />
-        ) : (
-          <>
-          {view === 'day'   && <DayView   todos={todos} onTaskClick={handleTaskClick} onToggleTodo={handleToggleTodo} onEmptyClick={handleEmptyClick} />}
-          {view === 'week'  && <WeekView  todos={todos} onTaskClick={handleTaskClick} onToggleTodo={handleToggleTodo} onEmptyClick={handleEmptyClick} />}
-          {view === 'month' && <MonthView todos={todos} onTaskClick={handleTaskClick} onToggleTodo={handleToggleTodo} onEmptyClick={handleEmptyClick} />}
-          {view === 'year'  && <YearView />}
-          </>
-        )}
+        <div className="relative flex-1 overflow-hidden flex flex-col min-h-0 bg-[var(--bg-card)] rounded-lg border border-[var(--border)] shadow-sm">
+          {isLoading && todos.length === 0 ? (
+            <div className="py-20 flex justify-center">
+              <LoadingSpinner size="lg" text="Loading calendar..." />
+            </div>
+          ) : todos.length === 0 && hasFilters ? (
+            <EmptyState hasFilters={true} onClearFilters={() => { setSearch(''); setStatus('all'); }} />
+          ) : (
+            <>
+            {view === 'day'   && <DayView   todos={todos} onTaskClick={handleTaskClick} onToggleTodo={handleToggleTodo} onEmptyClick={handleEmptyClick} />}
+            {view === 'week'  && <WeekView  todos={todos} onTaskClick={handleTaskClick} onToggleTodo={handleToggleTodo} onEmptyClick={handleEmptyClick} />}
+            {view === 'month' && <MonthView todos={todos} onTaskClick={handleTaskClick} onToggleTodo={handleToggleTodo} onEmptyClick={handleEmptyClick} />}
+            {view === 'year'  && <YearView />}
+            </>
+          )}
+        </div>
       </div>
+
+      {/* ── Fixed Task Sidebar ── */}
+      <TaskListSidebar
+        todos={todos}
+        onClose={() => {}} // User wants it fixed, we can hide the close button in the component next
+        onAddTodo={() => { setSelectedDate(null); setIsAddOpen(true); }}
+        onToggleTodo={handleToggleTodo}
+        onTaskClick={handleTaskClick}
+      />
 
       {/* ── Task Popover ── */}
       <TaskPopover

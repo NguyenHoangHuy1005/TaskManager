@@ -20,7 +20,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
           WebkitBackdropFilter: 'blur(16px)',
         }}
       >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
           {/* Logo */}
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -53,7 +53,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
       </header>
 
       {/* ── Main Content ────────────────────────────────────────────────────── */}
-      <main className="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 py-8">
+      <main className="flex-1 max-w-[1600px] mx-auto w-full px-4 sm:px-6 py-4 flex flex-col min-h-0">
         {children}
       </main>
 

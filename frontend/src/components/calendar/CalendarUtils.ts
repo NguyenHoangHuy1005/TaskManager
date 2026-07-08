@@ -1,5 +1,5 @@
 import type { Todo } from '../../types/todo.types';
-import { isSameDay, isSameMonth, isSameYear } from 'date-fns';
+import { isSameMonth, isSameYear } from 'date-fns';
 
 /**
  * Extract start time and duration from a Todo.
