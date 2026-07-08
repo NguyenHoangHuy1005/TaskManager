@@ -11,7 +11,7 @@ Dự án Ứng dụng Quản lý Công việc hỗ trợ quản lý công việc
 ### 1. Clone dự án
 Mở Terminal và chạy lệnh:
 ```bash
-git clone <URL_REPO_CUA_BAN>
+git clone https://github.com/NguyenHoangHuy1005/TaskManager.git
 cd TaskManager
 ```
 
@@ -35,5 +35,3 @@ npm run dev
 
 ## 💡 Sử dụng
 Sau khi chạy thành công 2 bước trên, Thầy/Cô mở trình duyệt và truy cập: **[http://localhost:5173](http://localhost:5173)**. 
-
-Tại đây, người chấm có thể dễ dàng trải nghiệm các tính năng chính như: thao tác với Lịch, tạo task (cho phép cả thời gian trong quá khứ/tương lai), và test tính năng sửa/xóa các task lặp lại.
